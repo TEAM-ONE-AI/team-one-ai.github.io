@@ -215,6 +215,6 @@ window.PROJECTS = [
  *   social:  { label: "Bluesky", url: "https://..." }  Add only links the team has approved.
  */
 window.TEAM = {
-  members: [],
-  social: [],
+  members: [{ name: "Eduard A. Duta-Costache"}],
+  social: [{ label: "Github", url: "https://github.com/edudc" },{ label: "LinkedIn", url: "https://www.linkedin.com/in/eduard-andrei-duta-costache/" },{ label: "ORCID", url: "https://orcid.org/0009-0002-3925-481X" },{ label: "Scholar", url: "https://scholar.google.com/citations?user=jnEkLHYAAAAJ&hl=en" }],
 };
