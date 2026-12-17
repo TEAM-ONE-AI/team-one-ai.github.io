@@ -157,6 +157,56 @@ window.PROJECTS = [
     note: "Code and report links to follow.",
     links: {},
   },
+
+  {
+    id: "sample-instrument-beam",
+    challenge: "Challenge 1.10 · TEM-view",
+    title: "Sample, Instrument or Beam?",
+    tagline: "Telling real change from artefacts in TEM series.",
+    summary:
+      "A transmission electron microscope (TEM) records five frames of one specimen, 2 s apart, with a log of the stage positions. When the image changes, was it the real sample, an instrument fault (focus or astigmatism step, unlogged drift, detector defect) or beam damage? For every pair of frames we fit one transformation, a mix of blur, astigmatism, line smear and shift with strengths found by least squares, and a short ladder of rules tuned on 600 simulated recordings reads the cause, the first frame it appears in and a confidence flag. All data is simulated with the TEM-view simulator.",
+    result: {
+      value: "28/30",
+      text: "labelled test recordings correct, against 17 for the official baseline (challenge score 87.7 against 51.2). On 120 simulated validation recordings never used for tuning: 113 correct, against 56.",
+    },
+    figure: {
+      src: "assets/figures/sample-instrument-beam-results.png",
+      alt: "Three panels. Bar chart of scores: ours 87.7 on the test set and 94.4 on validation, the baseline 51.2 and 42.2, always answering sample 15.7 and 18.5. Line chart of percent correct against frames given, 3 to 5: ours rises to about 93 percent from four frames on, the baseline stays between 30 and 57 percent. Dot grids of every answer, mostly green correct dots with two wrong test answers and a few wrong validation answers.",
+      caption:
+        "Report FIG. 2. (a) Score on the 30 labelled test recordings and the 120 validation recordings. (b) Percent correct when only 3, 4 or 5 frames are given. (c) Every answer of ours, filled when the model was sure.",
+      width: 1985,
+      height: 851,
+    },
+    links: {
+      code: "https://github.com/TEAM-ONE-AI/tem-sample-instrument-beam-classifier",
+      report: "https://github.com/TEAM-ONE-AI/tem-sample-instrument-beam-classifier/blob/main/docs/Sample_Instrument_Beam_Report.pdf",
+    },
+  },
+
+  {
+    id: "afm-thermal-drift-twin",
+    challenge: "Challenge 2.10",
+    title: "When Heat Bends the Image",
+    tagline: "A digital twin of thermal drift in atomic force microscopy.",
+    summary:
+      "Heating the stage of an atomic force microscope (AFM) makes its parts expand at different rates, so the sample moves under the tip by hundreds of nanometres while the image is recorded line by line. Our twin is a small physics model of six parts linked by heat paths, each moving the sample a fixed number of nanometres per kelvin. It is calibrated once per microscope from ordinary scans taken during one heating run, then forecasts the drift of any later heating plan before the run starts. We test it blind on 60 simulated microscopes with hidden parameters, most of them built differently from the twin.",
+    result: {
+      value: "2.6 nm",
+      text: "of height drift missed per 4-minute scan (median of 60 fresh hidden microscopes), against 353 nm when assuming the drift keeps its speed. Sideways: 0.55 nm against 58 nm. All microscopes are simulated.",
+    },
+    figure: {
+      src: "assets/figures/afm-thermal-drift-twin-results.png",
+      alt: "Four panels. A forecast z drift curve lying on top of the true curve of a hidden microscope through heating and cooling. Two dot plots on log axes of drift missed per scan: the image-fitted twin lowest at about 2 nm in z and 0.5 nm sideways, then the sensor-fitted twin, a model without physics, live sensors, constant speed and no correction at several hundred nm. A bar chart of z drift in one scan: 840 nm for fast heating, 268 for slow, 19 during hold.",
+      caption:
+        "Report FIG. 2. (a) Forecast and true z drift of one hidden microscope. (b, c) Drift missed in one scan, per microscope, for the twin and its alternatives (log scale; lines mark medians). (d) How much a scan drifts under each heating plan.",
+      width: 2176,
+      height: 690,
+    },
+    links: {
+      code: "https://github.com/TEAM-ONE-AI/afm-thermal-drift-twin",
+      report: "https://github.com/TEAM-ONE-AI/afm-thermal-drift-twin/blob/main/docs/Thermal_Drift_Twin_Report.pdf",
+    },
+  },
 ];
 
 /*
