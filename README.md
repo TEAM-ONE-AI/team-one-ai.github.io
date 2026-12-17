@@ -40,11 +40,11 @@ Ground every number in the project's report or result files, and say what it was
 
 ## Team and social links
 
-At the bottom of `projects.js`, `window.TEAM` has two empty lists:
+At the bottom of `projects.js`, `window.TEAM` has two lists:
 
 ```js
 window.TEAM = {
-  members: [{ name: "…", role: "…", url: "…" }],
+  members: [{ name: "…", role: "…", url: "…", links: [{ label: "ORCID", url: "https://…" }] }],
   social: [{ label: "Bluesky", url: "https://…" }],
 };
 ```

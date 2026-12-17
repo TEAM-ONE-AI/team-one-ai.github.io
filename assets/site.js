@@ -175,7 +175,10 @@
     if (mList && members.length) {
       members.forEach(function (m) {
         var name = m.url ? el("a", { href: m.url, className: "team__member-name", text: m.name }) : el("span", { className: "team__member-name", text: m.name });
-        mList.appendChild(el("li", {}, [name, m.role ? el("span", { className: "team__member-role", text: m.role }) : null]));
+        var links = (m.links || []).filter(function (l) { return l && l.label && l.url; }).map(function (l) {
+          return el("li", {}, [el("a", { href: l.url, rel: "me", text: l.label })]);
+        });
+        mList.appendChild(el("li", {}, [name, m.role ? el("span", { className: "team__member-role", text: m.role }) : null, links.length ? el("ul", { className: "team__social team__member-links", "aria-label": m.name + " elsewhere" }, links) : null]));
       });
       mList.hidden = false;
     }
