@@ -123,10 +123,15 @@
 
     article.appendChild(main);
     if (aside.children.length) article.appendChild(aside);
+    if (p.uses && p.uses.length) {
+      article.appendChild(el("ul", { className: "project__uses" }, p.uses.map(function (u) {
+        return el("li", {}, [el("strong", { text: u.title }), el("span", { text: u.text })]);
+      })));
+    }
 
-    if (p.figure && p.figure.src) {
+    (p.figures || [p.figure]).forEach(function (f) {
+      if (!f || !f.src) return;
       figureCount += 1;
-      var f = p.figure;
       var img = el("img", {
         src: f.src,
         alt: f.alt || "",
@@ -141,15 +146,16 @@
         el("span", { className: "visually-hidden", text: " (figure " + figureCount + ", open full size)" }),
       ]);
       var wide = f.width && f.height && f.width / f.height > 2.2; // multi-panel strips scroll sideways on phones
-      media = el("figure", { className: wide ? "figure figure--wide" : "figure" }, [
+      var figure = el("figure", { className: wide ? "figure figure--wide" : "figure" }, [
         frame,
         wide ? el("p", { className: "figure__hint", "aria-hidden": "true", text: "Swipe sideways to see every panel →" }) : null,
         f.caption
           ? el("figcaption", {}, [el("span", { className: "figure__num", text: "FIG. " + figureCount }), f.caption])
           : null,
       ]);
-      article.appendChild(media);
-    }
+      media = media || figure; // the video player goes before the first figure
+      article.appendChild(figure);
+    });
     return article;
   }
 

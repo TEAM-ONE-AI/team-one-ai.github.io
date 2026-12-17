@@ -13,6 +13,8 @@
  *   result     The one key result: { value: "1.000", text: "what the number means" }.
  *   note       Optional status line, e.g. "Code link to follow."
  *   figure     { src, alt, caption, width, height }. Put the image in assets/figures/.
+ *              Use figures: [ ... ] instead to show several, one below the other.
+ *   uses       Optional list of { title, text }, shown as columns across the page (stacked on phones).
  *              width/height are the image's pixel size (they prevent layout shift).
  *   poster     Optional still image shown in the video player before it plays.
  *   links      Any of: code, report, video, demo. Leave a link out until it is confirmed.
@@ -164,18 +166,18 @@ window.PROJECTS = [
     title: "Sample, Instrument or Beam?",
     tagline: "Telling real change from artefacts in TEM series.",
     summary:
-      "A transmission electron microscope (TEM) records five frames of one specimen, 2 s apart, with a log of the stage positions. When the image changes, was it the real sample, an instrument fault (focus or astigmatism step, unlogged drift, detector defect) or beam damage? For every pair of frames we fit one transformation, a mix of blur, astigmatism, line smear and shift with strengths found by least squares, and a short ladder of rules tuned on 600 simulated recordings reads the cause, the first frame it appears in and a confidence flag. All data is simulated with the TEM-view simulator.",
+      "A transmission electron microscope (TEM) records five frames of one specimen, 2 s apart, with a log of the stage positions. When the image changes, was it the real sample, an instrument fault (focus or astigmatism step, unlogged drift, detector defect) or beam damage? For every pair of frames we fit one transformation, a mix of blur, astigmatism, line smear and shift with strengths found by least squares, and a short ladder of physics-based rules reads the cause, the first frame it appears in and a confidence flag. Only the rule thresholds are learned, by 5-fold cross-validation, so every answer traces back to one value and one threshold. All data is simulated with the TEM-view simulator.",
     result: {
       value: "28/30",
       text: "labelled test recordings correct, against 17 for the official baseline (challenge score 87.7 against 51.2). On 120 simulated validation recordings never used for tuning: 113 correct, against 56.",
     },
     figure: {
       src: "assets/figures/sample-instrument-beam-results.png",
-      alt: "Three panels. Bar chart of scores: ours 87.7 on the test set and 94.4 on validation, the baseline 51.2 and 42.2, always answering sample 15.7 and 18.5. Line chart of percent correct against frames given, 3 to 5: ours rises to about 93 percent from four frames on, the baseline stays between 30 and 57 percent. Dot grids of every answer, mostly green correct dots with two wrong test answers and a few wrong validation answers.",
+      alt: "Three panels. Bar chart of scores: ours 87.7 on the test set and 94.4 on validation, the baseline 51.2 and 42.2, always answering sample 15.7 and 18.5. Line chart of percent correct against frames given, 3 to 5: ours rises to about 93 percent from four frames on, the baseline stays between 30 and 57 percent. Panel titled rarely confidently wrong: dot grids of every answer, mostly green correct dots with two wrong test answers and a few wrong validation answers.",
       caption:
-        "Report FIG. 2. (a) Score on the 30 labelled test recordings and the 120 validation recordings. (b) Percent correct when only 3, 4 or 5 frames are given. (c) Every answer of ours, filled when the model was sure.",
-      width: 1985,
-      height: 851,
+        "Report FIG. 2. (a) Score on the 30 labelled test recordings and the 120 validation recordings. (b) Percent correct when only 3, 4 or 5 frames are given. (c) Every answer of ours, filled when the model was sure: rarely confidently wrong.",
+      width: 1974,
+      height: 907,
     },
     links: {
       code: "https://github.com/TEAM-ONE-AI/tem-sample-instrument-beam-classifier",
@@ -194,13 +196,25 @@ window.PROJECTS = [
       value: "2.6 nm",
       text: "of height drift missed per 4-minute scan (median of 60 fresh hidden microscopes), against 353 nm when assuming the drift keeps its speed. Sideways: 0.55 nm against 58 nm. All microscopes are simulated.",
     },
+    uses: [
+      {
+        title: "Before the run: plan the heating",
+        text: "Try heating plans on the twin. To heat by 40 K, it predicts 840 nm of height drift during a scan taken right away, 268 nm after heating ten times slower, and 19 nm after heating fast and then waiting 41 minutes.",
+      },
+      {
+        title: "During the scan: steer the tip",
+        text: "Move the tip by the forecast drift as it scans, so it stays over the spot it should image.",
+      },
+      {
+        title: "After the scan: repair the image",
+        text: "Move each pixel of a finished image back to where the tip really was. With steering or repair there is no need to wait: heating fast and scanning at once leaves 23 nm of height and 3.1 nm of sideways drift, instead of 864 and 60 nm.",
+      },
+    ],
     figure: {
-      src: "assets/figures/afm-thermal-drift-twin-results.png",
-      alt: "Four panels. A forecast z drift curve lying on top of the true curve of a hidden microscope through heating and cooling. Two dot plots on log axes of drift missed per scan: the image-fitted twin lowest at about 2 nm in z and 0.5 nm sideways, then the sensor-fitted twin, a model without physics, live sensors, constant speed and no correction at several hundred nm. A bar chart of z drift in one scan: 840 nm for fast heating, 268 for slow, 19 during hold.",
-      caption:
-        "Report FIG. 2. (a) Forecast and true z drift of one hidden microscope. (b, c) Drift missed in one scan, per microscope, for the twin and its alternatives (log scale; lines mark medians). (d) How much a scan drifts under each heating plan.",
-      width: 2176,
-      height: 690,
+      src: "assets/figures/afm-thermal-drift-twin-model.gif",
+      alt: "Animation in four panels. Heating: a temperature programme rises, holds and falls, with four slower temperature sensor curves. Microscope: a side view of an AFM whose stage, sample and holder darken as they warm. Drift: x, y and z drift curves grow during heating and relax afterwards. Image: the simulated scan of a striped surface distorts while heating and recovers as it cools.",
+      width: 1520,
+      height: 528,
     },
     links: {
       code: "https://github.com/TEAM-ONE-AI/afm-thermal-drift-twin",

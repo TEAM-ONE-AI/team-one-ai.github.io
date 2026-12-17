@@ -164,6 +164,10 @@ main:focus { outline: none; }
 .links a[data-kind="code"] { border-color: var(--green); }
 .links .arrow { color: var(--green); }
 
+.project__uses { grid-column: 1 / -1; margin: 0; padding: 0; list-style: none; display: grid; gap: 1rem 1.5rem; }
+@media (min-width: 48rem) { .project__uses { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.project__uses li { border-left: 2px solid var(--green); padding-left: 0.875rem; }
+.project__uses strong { display: block; font-weight: 600; }
 .figure { margin: 0; grid-column: 1 / -1; min-width: 0; }
 .figure__frame {
   display: block; padding: clamp(0.75rem, 2vw, 1.5rem);
