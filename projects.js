@@ -97,7 +97,7 @@ window.PROJECTS = [
 
   {
     id: "physaudit",
-    challenge: "Challenge 4 · TEM-view",
+    challenge: "Challenge 3.9 · TEM-view",
     title: "PhysAudit",
     tagline: "Can an AI scientist tell when its microscope is wrong?",
     summary:
