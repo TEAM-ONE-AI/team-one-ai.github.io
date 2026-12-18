@@ -260,6 +260,11 @@ window.TEAM = {
       ],
     },
     {
+      name: "John Tember",
+      links: [
+      ],
+    },
+    {
       name: "Anders Källberg",
       links: [
         { label: "Github", url: "https://github.com/AndersKallberg" },
