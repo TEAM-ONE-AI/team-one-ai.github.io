@@ -69,6 +69,7 @@ window.PROJECTS = [
     links: {
       code: "https://github.com/TEAM-ONE-AI/mic3-cascade-hunters",
       report: "https://github.com/TEAM-ONE-AI/mic3-cascade-hunters/blob/main/docs/Cascade_Hunters_Report.pdf",
+      video: "https://www.youtube.com/watch?v=wHsFS4HEQmU",
     },
   },
 
@@ -94,6 +95,7 @@ window.PROJECTS = [
     links: {
       code: "https://github.com/TEAM-ONE-AI/mic3-waviks-2.9",
       report: "https://github.com/TEAM-ONE-AI/mic3-waviks-2.9/blob/main/docs/Waviks_Laser_Heating_Report.pdf",
+      video: "https://www.youtube.com/watch?v=oVc4079w_z0",
     },
   },
 
@@ -112,13 +114,14 @@ window.PROJECTS = [
       src: "assets/figures/physaudit-si-002.png",
       alt: "Log-scale chart of the silicon 002 to 111 intensity ratio at 20, 50 and 100 nm thickness. TEM-view as shipped sits near 0.0002 to 0.0005. With our patch it rises to 0.21, 2.3 and 4.3, close to the abTEM reference values 0.23, 8.7 and 5.8.",
       caption:
-        "Finding 07: silicon along [110] at 200 kV. TEM-view leaves out double diffraction, so the 002 spot comes out more than a thousand times weaker than in a multislice reference. Our patch brings it to within the factor-of-ten acceptance band. Values from the finding's report.",
+        "Finding 07: silicon along [110] at 200 kV. TEM-view leaves out double diffraction, so the 002 spot comes out hundreds to thousands of times weaker than in a multislice reference. Our patch brings it to within the factor-of-ten acceptance band. Values from the finding's report.",
       width: 1520,
       height: 940,
     },
     links: {
       code: "https://github.com/TEAM-ONE-AI/mic3-temview-audit",
-      report: "https://github.com/TEAM-ONE-AI/mic3-temview-audit/blob/main/PROJECT_SUMMARY.pdf",
+      report: "https://github.com/TEAM-ONE-AI/mic3-temview-audit/blob/main/docs/PhysAudit_Report.pdf",
+      video: "https://www.youtube.com/watch?v=IVfRqld1S0k",
     },
   },
 
@@ -139,25 +142,28 @@ window.PROJECTS = [
 
   {
     id: "inverse-lithography",
-    challenge: "Challenge 3.21 · TwinLitho",
-    title: "Inverse Lithography",
-    tagline: "Planning electron-beam doses that print the intended shape.",
+    challenge: "Challenge 3.21",
+    title: "TwinLitho",
+    tagline: "Planning electron-beam doses that survive the instrument.",
     summary:
-      "TwinLitho simulates electron-beam lithography: the beam blurs a planned dose map and the resist develops wherever the exposure crosses a threshold. We plan the dose with a class-balanced loss that rewards each pixel for landing on the correct side of that threshold, optimised through the simulator with no training data. A tool-using LLM can also steer the planner through virtual trials; our recorded session is published as a replay, checked against fresh simulations.",
+      "In electron-beam lithography a focused beam writes a dose map, scattering blurs it, and the resist develops wherever the summed exposure crosses a threshold. We plan the dose through the TwinLitho simulator with a class-balanced loss on that threshold and exact gradients, with no training data. Planning on the virtual instrument's dwell-time grid makes the delivered dose equal the planned dose on the four official v2.0 layouts. Fixed plans fail under a process shift, so we fit drift, gain and blur from one noisy virtual measurement and replan, which raises IoU from 43.6% to 99.95% on 8 fresh cases. All results are simulated.",
     result: {
-      value: "0.999",
-      text: "mean IoU on 12 held-out layouts and 1.000 on 8 unseen bowties, against 0.320 and 0.795 for the best supplied baseline. Under the challenge's process shift it falls to 0.181.",
+      value: "99.9%",
+      text: "mean IoU on 12 held-out layouts and 100% on 8 unseen bowties, against 32.0% and 79.5% for the official baseline. Under the public process shift the same plans fall to 18.1%.",
     },
     figure: {
-      src: "assets/figures/inverse-lithography-bowtie.png",
-      alt: "Four square maps of a bowtie pattern: the target, our planned dose concentrated at edges and corners, the developed pattern matching the target, and an almost empty error map with a single excess pixel.",
+      src: "assets/figures/twinlitho-fig1.png",
+      alt: "Five panels. A bar chart of mean IoU on held-out layouts, bowties and the shift split: ours reaches 99.9 and 100.0 percent, well above uniform, official ML and official physics baselines, and 18.1 percent under the shift where all methods collapse. Then our planned dose for a grid of rings, its developed pattern at 99.3 percent IoU, and the official v2.0 ring after dwell-time rounding: 86.4 percent for the hinge plan and 100.0 percent for our grid-aware plan.",
       caption:
-        "TwinLitho v2.0 bowtie, seed 2026: target, planned dose, developed pattern and error (developed minus target). Planned and delivered IoU 99.89%; the one coral pixel is excess.",
-      width: 1376,
-      height: 366,
+        "Report FIG. 1. (a) Mean IoU on the three original splits: ours (green) against the official baselines; every method collapses under the shift. (b) Our planned dose for held-out layout rings-100 and (c) its developed pattern. (d, e) The official v2.0 ring after the virtual instrument rounds dwell times: the hinge plan loses pixels, the grid-aware plan is exact.",
+      width: 1810,
+      height: 523,
     },
-    note: "Code and report links to follow.",
-    links: {},
+    links: {
+      code: "https://github.com/TEAM-ONE-AI/mic3-twinlitho",
+      report: "https://github.com/TEAM-ONE-AI/mic3-twinlitho/blob/main/docs/TwinLitho_Report.pdf",
+      video: "https://www.youtube.com/watch?v=nv4FLpGgvqs",
+    },
   },
 
   {
@@ -182,6 +188,7 @@ window.PROJECTS = [
     links: {
       code: "https://github.com/TEAM-ONE-AI/tem-sample-instrument-beam-classifier",
       report: "https://github.com/TEAM-ONE-AI/tem-sample-instrument-beam-classifier/blob/main/docs/Sample_Instrument_Beam_Report.pdf",
+      video: "https://www.youtube.com/watch?v=gfqbRAwf8I4",
     },
   },
 
@@ -219,6 +226,7 @@ window.PROJECTS = [
     links: {
       code: "https://github.com/TEAM-ONE-AI/afm-thermal-drift-twin",
       report: "https://github.com/TEAM-ONE-AI/afm-thermal-drift-twin/blob/main/docs/Thermal_Drift_Twin_Report.pdf",
+      video: "https://www.youtube.com/watch?v=1kSMFm39PZc",
     },
   },
 ];

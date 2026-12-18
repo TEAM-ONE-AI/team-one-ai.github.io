@@ -64,9 +64,8 @@ Then on GitHub go to **Settings → Pages → Build and deployment**, choose *De
 
 ### Before publishing
 
-- Make the linked repositories public: `mic3-cascade-hunters`, `mic3-waviks-2.9` and `mic3-temview-audit`. On 17 Dec 2026 their code and report links returned 404 to an unauthenticated visitor. The report PDFs are on each repository's `main`.
-- SCOPE and Inverse Lithography have no code links yet. Add them when their repositories are public.
-- Add video links when the public uploads exist.
+- Check that every code, report and video link opens for a signed-out visitor. On 18 Dec 2026 all of them did. Only SCOPE still has no links.
+- Use plain `https://www.youtube.com/watch?v=…` links for videos, not YouTube Studio `…/edit` links.
 
 ## Figure sources
 
@@ -75,6 +74,6 @@ Then on GitHub go to **Settings → Pages → Build and deployment**, choose *De
 | `cascade-hunters-fig1.png` | `mic3-cascade-hunters/docs/figures/report_fig1_inverse.png` (report FIG. 1, unchanged) |
 | `short-pulse-hot-film-fig1b.png` | Panel (b) cropped from `mic3-waviks-2.9/docs/figures/report_fig1_thermal.png`. The labels of neighbouring panel (c) are painted out. |
 | `physaudit-si-002.png` | Drawn for this site from the numbers in `mic3-temview-audit/findings/07-silicon-double-diffraction/REPORT.md`: TEM-view at 1,000 mm and 3 px, patched values from `repro.py --check-fix`, and abTEM at 192². |
-| `inverse-lithography-bowtie.png` | Target, planned dose, developed and error panels cropped from `mic3-twinlitho/results/v2/bowtie/drive.png` (commit `de7e902`) |
+| `twinlitho-fig1.png` | `mic3-twinlitho/docs/figures/report_fig1_planning.png` (report FIG. 1, unchanged) |
 
 The logo and wordmark are the original TEAM ONE files from `mic3-cascade-hunters/docs/brand/`.
