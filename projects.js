@@ -129,15 +129,26 @@ window.PROJECTS = [
     id: "scope",
     challenge: "Challenge 3.12",
     title: "SCOPE",
-    tagline: "One agent for three microscope control programs, from pixels alone.",
+    tagline: "One screenshot-driven agent for three electron-microscope interfaces.",
     summary:
-      "SCOPE operates simulated control software for two transmission electron microscopes and a scanning electron microscope on randomised layouts. It sees only screenshots and acts only through the mouse and keyboard, with no access to page internals or instrument APIs. A YOLOv11 detector with a text recogniser, trained on separate practice layouts, parses the controls. The agent then works through the challenge tasks, from finding a particle to focusing and saving a micrograph with the required metadata.",
+      "Vendor software places the same microscope controls in different places. SCOPE operates digital twins of a 300 kV and a 200 kV transmission electron microscope (TEM) and a scanning electron microscope (SEM) through their graphical interfaces, using only screenshots, mouse and keyboard. A trained widget detector with text recognition reads the controls, and a vision-language model steps in only when text matching fails. Magnification, stage and focus changes run as closed loops checked against the instrument's readouts or image physics: sharpness peaks at focus in the SEM, while TEM phase contrast is lowest there.",
     result: {
-      value: "0.948",
-      text: "official Level 2 score on unused layouts (seed 2027; target 0.80). Level 1 reached 0.805 on seed 2028 (target 0.90). Latest runs as of 17 December 2026, on different development revisions.",
+      value: "0.947",
+      text: "official score with floating panels (Level 2, target 0.80) and 0.818 with docked panels (Level 1, target 0.90), means over six randomised runs. These seeds were also used during development, so they are not blind scores.",
     },
-    note: "Work in progress. Code, report and demo links to follow.",
-    links: {},
+    figure: {
+      src: "assets/figures/scope-fig1.png",
+      alt: "Five panels from one recorded SEM run. The first screenshot with the 17 controls SCOPE found; a particle circled after the stage search; relative sharpness over 13 focus probes, dipping and recovering; and the same screen region before focusing, with absolute defocus 39.97 micrometres, and after, with 0.158 micrometres.",
+      caption:
+        "Report FIG. 1. One recorded Level 2 SEM run. (a) First screenshot with the 17 controls SCOPE returned (parse score 0.94). (b) The particle found after 102 s of stage search. (c) Sharpness of the 13 focus probes, in order. (d, e) The same screen region before and after focusing; defocus values come from the official checker. Marks were drawn after the run.",
+      width: 1709,
+      height: 475,
+    },
+    links: {
+      code: "https://github.com/TEAM-ONE-AI/mic3-gui-agent",
+      report: "https://github.com/TEAM-ONE-AI/mic3-gui-agent/blob/main/docs/SCOPE_Report.pdf",
+      video: "https://www.youtube.com/watch?v=FCll3ssrsWw",
+    },
   },
 
   {
