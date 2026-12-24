@@ -76,5 +76,8 @@ Then on GitHub go to **Settings → Pages → Build and deployment**, choose *De
 | `physaudit-si-002.png` | Drawn for this site from the numbers in `mic3-temview-audit/findings/07-silicon-double-diffraction/REPORT.md`: TEM-view at 1,000 mm and 3 px, patched values from `repro.py --check-fix`, and abTEM at 192². |
 | `scope-fig1.png` | `mic3-gui-agent/docs/figures/report_fig1_demo.png` (report FIG. 1, unchanged) |
 | `twinlitho-fig1.png` | `mic3-twinlitho/docs/figures/report_fig1_planning.png` (report FIG. 1, unchanged) |
+| `know-when-to-stop-overview.png` | `mic3-know-when-to-stop/results/overview.png` (unchanged) |
+| `force-curve-reconstruction-overview.png` | `mic3-force-curve-reconstruction/results/overview.png` (unchanged) |
+| `ising-descriptors-overview.png` | `mic3-ising-descriptor-learning/reports/results/overview.png` (unchanged) |
 
 The logo and wordmark are the original TEAM ONE files from `mic3-cascade-hunters/docs/brand/`.

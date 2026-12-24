@@ -240,6 +240,83 @@ window.PROJECTS = [
       video: "https://www.youtube.com/watch?v=1kSMFm39PZc",
     },
   },
+  {
+    id: "know-when-to-stop",
+    challenge: "Challenge 3.19",
+    title: "Know When to Stop",
+    tagline: "Can AI decide when a microscope has seen enough?",
+    summary:
+      "We measure the eutectic carbide area fraction in high-chromium cast iron from scanning electron microscopy (SEM) images. Every measurement starts from one fast backscattered-electron image; other detector views cost more dwell time. A statistical pixel classifier and frozen DINOv2 features estimate the fraction, and a ridge model predicts, before acquiring anything, how much each extra view would reduce the error. The agent requests a view only when that predicted gain exceeds its cost. Each of three specimen states is held out in turn.",
+    result: {
+      value: "5.72 pp",
+      text: "mean absolute error of the carbide fraction with adaptive acquisition over 133 image groups (36 extra images), against 6.76 pp from the first image alone and 6.16 pp for random extra images at the same cost. Reliable stopping within 5 pp remains unresolved.",
+    },
+    figure: {
+      src: "assets/figures/know-when-to-stop-overview.png",
+      alt: "Three panels. Bar chart of mean absolute error: initial image 6.756, random acquisition 6.163 and adaptive acquisition 5.717 percentage points, both at 1.259 times the cost. A two-by-two table of decisions against hindsight benefit: 21 acquired and improved, 15 acquired and worsened, 44 skipped that would have improved, 53 skipped that would have worsened. Mean error change for each group: plus 8.13 for selected benefit, minus 1.75 selected harm, plus 2.65 missed benefit, minus 2.45 avoided harm.",
+      caption:
+        "Repository overview figure. Left: region-balanced error of the carbide fraction; random and adaptive acquisition have the same relative cost. Centre: acquire-or-skip decisions against the benefit seen in hindsight. Right: the views it chooses help more on average (+8.13 pp) than the ones it misses (+2.65 pp).",
+      width: 2376,
+      height: 720,
+    },
+    links: {
+      code: "https://github.com/TEAM-ONE-AI/mic3-know-when-to-stop",
+      report: "https://github.com/TEAM-ONE-AI/mic3-know-when-to-stop/blob/main/reports/report.pdf",
+      video: "https://www.youtube.com/watch?v=rIn-e_LF0yo",
+    },
+  },
+
+  {
+    id: "force-curve-reconstruction",
+    challenge: "Challenge 1.14 · Nanosurf",
+    title: "Force Curve Reconstruction",
+    tagline: "Preserving sharp features from sparse AFM measurements.",
+    summary:
+      "In nanomechanical mapping, an atomic force microscope (AFM) records a force curve at every pixel as the probe approaches and retracts. The data link has a fixed bandwidth, so faster actuation leaves fewer samples per curve: about 100 instead of 612. We keep evenly spaced samples and rebuild the rest of each curve, comparing interpolation with ridge regression that also uses the four neighbouring curves and a CNN that learns its residual. Seven scans are each held out in turn.",
+    result: {
+      value: "73%",
+      text: "lower error than shape-preserving cubic interpolation on the sharpest 1% of missing points with 95.9% of each curve removed (spatial CNN), and 55% lower with 83.7% removed (spatial ridge). The data were undersampled after measurement, not acquired at higher speed.",
+    },
+    figure: {
+      src: "assets/figures/force-curve-reconstruction-overview.png",
+      alt: "Three panels. Log-scale line chart of relative RMS error against the percentage of samples removed, from 50 to 98 percent: linear and PCHIP interpolation sit above ridge, spatial ridge and the spatial CNN, and all rise steeply past 90 percent. Bar charts of error on the sharpest 1 percent of points: at 83.7 percent removed, linear 511, PCHIP 300 and spatial ridge 135 piconewtons; at 95.9 percent removed, linear 3,978, PCHIP 3,635 and spatial CNN 987 piconewtons.",
+      caption:
+        "Repository overview figure. Left: whole-curve error against the share of samples removed, median over seven held-out scans. Centre and right: mean absolute error on the highest-curvature 1% of missing positions, where the learned methods help most.",
+      width: 2160,
+      height: 684,
+    },
+    links: {
+      code: "https://github.com/TEAM-ONE-AI/mic3-force-curve-reconstruction",
+      report: "https://github.com/TEAM-ONE-AI/mic3-force-curve-reconstruction/blob/main/report.pdf",
+      video: "https://www.youtube.com/watch?v=qBTWhtaZz64",
+    },
+  },
+
+  {
+    id: "ising-descriptors",
+    challenge: "Challenge 2.6",
+    title: "Learning Atomic Descriptors from Ising Images",
+    tagline: "Can AI rediscover which atomic interactions matter from images alone?",
+    summary:
+      "An atomic descriptor is a compact numerical summary of local structure. Textbook Ising descriptors fix in advance which neighbours interact and which are equivalent by symmetry, which fails when the interaction changes. From unlabelled synthetic scanning tunnelling microscopy (STM)-like images, we register the lattice, estimate a soft atomic state for each site and fit an interaction model over 12 candidate pair offsets. An offset is kept only when two independent image banks agree, and offsets with practically equal coefficients are pooled into one descriptor.",
+    result: {
+      value: "0.990",
+      text: "R² for one discovered pair descriptor on 1,000 unseen images, exactly matching a physics-selected descriptor. Exact interaction support in 15 of 15 cases across five interaction families, exact grouping in 14. All images are synthetic.",
+    },
+    figure: {
+      src: "assets/figures/ising-descriptors-overview.png",
+      alt: "Three panels. Scatter plot of predicted against true signed interaction strength for 1,000 test images, lying tightly on the diagonal with R squared 0.9903. Line chart of cross-validated error against training images: the learned or physics pair stays near 0.042, the physics codebook slightly above, visual k-means much higher at 0.11 to 0.14. Bar chart of median inference time: learned pair 10.60, physics pair 10.64, all pairs 11.19, physics codebook 13.13 and visual k-means 14.68 milliseconds.",
+      caption:
+        "Repository overview figure. Left: predicted against true interaction strength on 1,000 independent test images. Centre: cross-validated error as the training set grows, chosen using training data only. Right: median image-to-prediction time from a separate timing study.",
+      width: 2358,
+      height: 740,
+    },
+    links: {
+      code: "https://github.com/TEAM-ONE-AI/mic3-ising-descriptor-learning",
+      report: "https://github.com/TEAM-ONE-AI/mic3-ising-descriptor-learning/blob/main/reports/report.pdf",
+      video: "https://www.youtube.com/watch?v=NZlzG7Ib-Os",
+    },
+  },
 ];
 
 /*
